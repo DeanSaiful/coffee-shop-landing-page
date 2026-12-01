@@ -1,51 +1,115 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Clock3, MapPin, Menu as MenuIcon, X } from 'lucide-react'
+import { Menu as MenuIcon, X } from 'lucide-react'
+import matchaLatte from './assets/photos/matcha-latte.jpg'
+import espressoPour from './assets/photos/espresso-pour.jpg'
+import almondCroissant from './assets/photos/almond-croissant.jpg'
 
-const photos = {
-  hero: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1500&q=85',
-  story: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1100&q=85',
-  latte: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=82',
-  pastry: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=82',
-  matcha: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=82',
-  space: 'https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85',
-  detail: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=850&q=82',
-}
-
-const nav = [['Home', 'home'], ['Our Story', 'story'], ['Menu', 'menu'], ['Our Space', 'space'], ['Visit Us', 'visit']]
+const nav = [['Home', 'home'], ['Menu', 'menu'], ['Our Story', 'story'], ['Our Space', 'space'], ['Visit Us', 'visit']]
 const products = [
-  { category: 'Coffee', name: 'Espresso', note: 'Rich, balanced, beautifully simple.', price: 'RM8', image: photos.hero },
-  { category: 'Coffee', name: 'Americano', note: 'Deep espresso, softened with water.', price: 'RM10', image: photos.latte },
-  { category: 'Coffee', name: 'Café Latte', note: 'Silky steamed milk, a little latte art.', price: 'RM13', image: photos.latte },
-  { category: 'Coffee', name: 'Spanish Latte', note: 'A sweet, creamy little indulgence.', price: 'RM15', image: photos.hero },
-  { category: 'Coffee', name: 'Caramel Macchiato', note: 'Espresso, vanilla and caramel drizzle.', price: 'RM15', image: photos.latte },
-  { category: 'Non-Coffee', name: 'Matcha Latte', note: 'Bright, earthy matcha whisked smooth.', price: 'RM15', image: photos.matcha },
-  { category: 'Freshly Baked', name: 'Butter Croissant', note: 'Golden, flaky layers baked each morning.', price: 'RM9', image: photos.pastry },
-  { category: 'Freshly Baked', name: 'Chocolate Danish', note: 'Buttery pastry with a chocolate heart.', price: 'RM12', image: photos.pastry },
+  { category: 'Coffee', name: 'Espresso', note: 'Rich, balanced, beautifully simple.', price: 'RM8' },
+  { category: 'Coffee', name: 'Americano', note: 'Deep espresso, softened with water.', price: 'RM10' },
+  { category: 'Coffee', name: 'Café Latte', note: 'Silky steamed milk, a little latte art.', price: 'RM13' },
+  { category: 'Coffee', name: 'Spanish Latte', note: 'A sweet, creamy little indulgence.', price: 'RM15' },
+  { category: 'Coffee', name: 'Caramel Macchiato', note: 'Espresso, vanilla and caramel drizzle.', price: 'RM15' },
+  { category: 'Non-coffee', name: 'Matcha Latte', note: 'Bright, earthy matcha whisked smooth.', price: 'RM15' },
+  { category: 'Freshly baked', name: 'Butter Croissant', note: 'Golden, flaky layers baked each morning.', price: 'RM9' },
+  { category: 'Freshly baked', name: 'Chocolate Danish', note: 'Buttery pastry with a chocolate heart.', price: 'RM12' },
 ]
 const reviews = [
   ['“One of my favourite spots to unwind. The latte is always lovely, and the atmosphere makes you want to stay a little longer.”', 'Sarah L.'],
   ['“Beautiful coffee, friendly people, and the best croissants. Definitely coming back!”', 'Daniel K.'],
   ['“A perfect little café for slow mornings and catching up with friends. Everything feels so thoughtfully done.”', 'Aina R.'],
 ]
+const NewTab = () => <span className="visually-hidden"> (opens in a new tab)</span>
 
-function InstagramIcon({ size = 24 }) { return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg> }
 function Brand({ light = false }) { return <a className={`brand ${light ? 'brand-light' : ''}`} href="#home" aria-label="Brew and Bloom home"><span className="brand-mark">b<span>&</span>b</span><span className="brand-name">brew <i>&</i> bloom</span></a> }
 function Navbar() {
   const [open, setOpen] = useState(false), [scrolled, setScrolled] = useState(false)
-  useEffect(() => { const fn = () => setScrolled(window.scrollY > 24); window.addEventListener('scroll', fn); return () => window.removeEventListener('scroll', fn) }, [])
-  return <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}><div className="nav-inner"><Brand /><nav className={open ? 'nav-links nav-open' : 'nav-links'} aria-label="Main navigation">{nav.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="#visit" onClick={() => setOpen(false)}>Find Us <ArrowUpRight size={15} /></a></nav><button className="menu-toggle" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <MenuIcon />}</button></div></header>
+  useEffect(() => { const fn = () => setScrolled(window.scrollY > 24); fn(); window.addEventListener('scroll', fn, { passive: true }); return () => window.removeEventListener('scroll', fn) }, [])
+  return <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
+    <p className="nav-banner">Open daily in Kuala Lumpur. Weekdays 8am to 8pm, weekends 9am to 9pm.</p>
+    <div className="nav-inner container"><Brand />
+      <nav className={open ? 'nav-links nav-open' : 'nav-links'} aria-label="Main navigation">{nav.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="#visit" onClick={() => setOpen(false)}>Find Us</a></nav>
+      <button type="button" className="menu-toggle" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={24} /> : <MenuIcon size={24} />}</button>
+    </div>
+  </header>
 }
-function Reveal({ children, className = '' }) { const [ref, setRef] = useState(null); useEffect(() => { if (!ref) return; const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { ref.classList.add('visible'); observer.disconnect() } }, { threshold: 0.12 }); observer.observe(ref); return () => observer.disconnect() }, [ref]); return <div ref={setRef} className={`reveal ${className}`}>{children}</div> }
-function Eyebrow({ children }) { return <div className="eyebrow"><span />{children}</div> }
-function SectionTitle({ label, title, text, centered = false }) { return <div className={`section-title ${centered ? 'centered' : ''}`}><Eyebrow>{label}</Eyebrow><h2>{title}</h2>{text && <p>{text}</p>}</div> }
+function Reveal({ children, className = '', as: Tag = 'div', ...rest }) { const [ref, setRef] = useState(null); useEffect(() => { if (!ref) return; const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { ref.classList.add('visible'); observer.disconnect() } }, { threshold: 0.12 }); observer.observe(ref); return () => observer.disconnect() }, [ref]); return <Tag ref={setRef} className={`reveal ${className}`} {...rest}>{children}</Tag> }
 
-function Hero() { return <section className="hero" id="home"><div className="hero-copy"><Eyebrow>Your daily ritual, reimagined</Eyebrow><h1>Good Coffee.<br />Slow Moments.<br /><em>Beautiful Days.</em></h1><p>Thoughtfully brewed coffee, freshly baked treats, and a little space to slow down. Your next favourite moment starts here.</p><div className="hero-actions"><a className="button button-green" href="#menu">Explore Our Menu <ArrowRight size={16} /></a><a className="text-link" href="#visit">Visit Our Café <ArrowUpRight size={15} /></a></div><div className="hero-note"><span className="note-rule" />Made with care. Served with love.</div></div><div className="hero-visual"><img src={photos.hero} alt="Freshly brewed coffee and espresso on a warm wooden counter" fetchPriority="high" /><div className="photo-stamp"><span>EST.</span><strong>Good days<br />start here</strong><span>KL · 2026</span></div><div className="hero-image-caption"><span>01 / A moment for yourself</span><ArrowDown size={15} /></div></div><div className="hero-index">KUALA LUMPUR&nbsp; · &nbsp;03°08′ N</div></section> }
-function Story() { return <section className="story section-pad" id="story"><Reveal className="story-photo"><img src={photos.story} alt="Barista carefully preparing a pour-over coffee" loading="lazy" /><div className="photo-caption">A little care in every pour <span>↗</span></div></Reveal><Reveal className="story-copy"><Eyebrow>A little about us</Eyebrow><h2>More Than Coffee.<br /><em>It’s a Feeling.</em></h2><p>We believe the best moments are often the simplest. A freshly brewed cup, a familiar face, a quiet corner, or an unexpected conversation.</p><p>Brew & Bloom was created to bring these moments together. A place to pause, reconnect, and appreciate the little things.</p><a className="text-link" href="#philosophy">The things we believe <ArrowRight size={16} /></a><div className="story-signoff"><span className="signoff-mark">b<span>&</span>b</span><span>Slow down, stay awhile.</span></div></Reveal></section> }
-function MenuSection() { return <section className="menu-section section-pad" id="menu"><div className="menu-heading"><SectionTitle label="Made with love" title={<>A Little Something<br />for Every Mood.</>} text="From your first morning espresso to an afternoon matcha, find something worth slowing down for." /><div className="menu-aside">A small menu, made with intention.<br />Always best enjoyed slowly.</div></div><div className="menu-grid">{products.map((p, i) => <Reveal key={p.name} className="menu-item"><div className="product-photo"><img src={p.image} alt={`${p.name}, ${p.category.toLowerCase()} from Brew & Bloom`} loading="lazy" /><span className="product-index">0{i + 1}</span></div><div className="product-meta"><span>{p.category}</span><span>{p.price}</span></div><h3>{p.name}</h3><p>{p.note}</p></Reveal>)}</div><div className="menu-foot"><span>Good things are made fresh, every day.</span><span>Prices in MYR · Dine-in & takeaway</span></div></section> }
-function Philosophy() { const items = [['01', 'Thoughtfully Sourced', 'We carefully select our coffee beans to bring out the best in every cup.'], ['02', 'Crafted with Care', 'Every drink is prepared with attention, patience, and a love for the little details.'], ['03', 'A Space to Unwind', 'A welcoming space where you can pause, recharge, and enjoy the moment.']]; return <section className="philosophy section-pad" id="philosophy"><div className="philosophy-intro"><Eyebrow>A slower kind of coffee</Eyebrow><h2>Good Things<br /><em>Take Time.</em></h2><p>It’s the little things, done with care, that make an ordinary day feel special.</p><span className="philosophy-flower">✳</span></div><div className="pillar-list">{items.map(([n, title, text]) => <Reveal className="pillar" key={n}><span className="pillar-number">{n}</span><div><h3>{title}</h3><p>{text}</p></div><ArrowUpRight size={17} /></Reveal>)}</div></section> }
-function Space() { return <section className="space-section" id="space"><div className="space-heading section-pad"><SectionTitle label="Come as you are" title={<>A Space That<br /><em>Feels Like Yours.</em></>} text="Whether you're here for a quick coffee, a productive afternoon, or a catch-up with friends, we've saved you a seat." /><div className="space-small"><img src={photos.detail} alt="A cosy café table beside a sunlit window" loading="lazy" /><span>Find your favourite corner.</span></div></div><Reveal className="space-main-photo"><img src={photos.space} alt="Warm, welcoming coffee shop interior with timber furniture and soft natural light" loading="lazy" /><div className="space-photo-label"><span>THE EVERYDAY ESCAPE</span><span>KUALA LUMPUR, MALAYSIA</span></div></Reveal></section> }
-function Testimonials() { return <section className="testimonials section-pad"><SectionTitle label="Words from our table" title={<>Little Moments,<br /><em>Lovely Words.</em></>} centered /><div className="review-grid">{reviews.map(([quote, name], i) => <Reveal className="review" key={name}><span className="quote-mark">“</span><p>{quote}</p><div className="review-by"><span className="review-line" />{name}<span className="review-num">0{i + 1}</span></div></Reveal>)}</div></section> }
-function Visit() { return <section className="visit section-pad" id="visit"><div className="visit-copy"><Eyebrow>Your next coffee stop</Eyebrow><h2>We’ll Save<br /><em>You a Seat.</em></h2><p>Come by for your favourite cup, stay for the atmosphere, and make yourself at home.</p><a className="button button-cream" href="https://www.google.com/maps/search/?api=1&query=Kuala+Lumpur%2C+Malaysia" target="_blank" rel="noreferrer">Get Directions <ArrowUpRight size={16} /></a></div><div className="visit-details"><div className="visit-detail"><span className="detail-icon"><MapPin size={18} /></span><div><span className="detail-label">Find us</span><p>Kuala Lumpur,<br />Malaysia</p><a href="https://www.google.com/maps/search/?api=1&query=Kuala+Lumpur%2C+Malaysia" target="_blank" rel="noreferrer">View on map <ArrowUpRight size={13} /></a></div></div><div className="visit-detail"><span className="detail-icon"><Clock3 size={18} /></span><div><span className="detail-label">Open daily</span><p>Mon – Fri&nbsp;&nbsp; 8am – 8pm<br />Sat – Sun&nbsp;&nbsp; 9am – 9pm</p></div></div><div className="visit-detail"><span className="detail-icon"><ArrowRight size={18} /></span><div><span className="detail-label">Say hello</span><p><a href="mailto:hello@brewandbloom.example">hello@brewandbloom.example</a><br /><a href="https://instagram.com/brewandbloom" target="_blank" rel="noreferrer">@brewandbloom <ArrowUpRight size={13} /></a></p></div></div><div className="visit-note">Drop in, take a breath. We’ll put the kettle on.</div></div></section> }
-function Footer() { return <footer className="footer"><div className="footer-top"><div className="footer-brand"><Brand light /><p>A little pause in every cup.</p></div><div className="footer-nav"><span className="footer-label">Take your time</span>{nav.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</div><div className="footer-connect"><span className="footer-label">Stay in the loop</span><a href="https://instagram.com/brewandbloom" target="_blank" rel="noreferrer"><InstagramIcon size={16} /> @brewandbloom <ArrowUpRight size={14} /></a><a href="mailto:hello@brewandbloom.example">hello@brewandbloom.example <ArrowUpRight size={14} /></a></div><a href="#home" className="back-top">Back to the top ↑</a></div><div className="footer-bottom"><span>© 2026 Brew & Bloom. All rights reserved.</span><span>Made for slow moments, in Kuala Lumpur.</span></div></footer> }
+function Hero() {
+  return <section className="hero" id="home">
+    <figure className="hero-photo" data-slot="hero" data-alt="Your own photograph of a drink on a Brew & Bloom table, landscape, calm space on the left"><img src={matchaLatte} width="1920" height="1080" alt="A matcha latte with a rosetta, on a wooden table" fetchPriority="high" /></figure>
+    <div className="container hero-stage"><div className="hero-plate">
+      <h1>Good Coffee.<br />Slow Moments.<br />Beautiful Days.</h1>
+      <p className="lead">Thoughtfully brewed coffee, fresh bakes, and a little space to slow down.</p>
+      <div className="hero-actions"><a className="btn" href="#menu">Explore Our Menu</a><a className="text-link" href="#visit">Visit Our Café</a></div>
+    </div></div>
+  </section>
+}
+function MenuSection() {
+  return <section className="menu-section" id="menu">
+    <div className="container head-split"><h2>A Little Something for Every Mood.</h2><p className="lead">From your first morning espresso to an afternoon matcha, find something worth slowing down for.</p></div>
+    <ul className="rail" tabIndex={0} aria-label="The menu">{products.map((p) => <li key={p.name} className="dish"><h3>{p.name}</h3><p>{p.note}</p><div className="dish-foot"><span>{p.category}</span><span className="dish-price num">{p.price}</span></div></li>)}</ul>
+    <div className="container menu-foot"><p>Good things are made fresh, every day.</p><p>Prices in MYR. Dine-in and takeaway.</p></div>
+  </section>
+}
+function Story() {
+  return <section className="story" id="story"><div className="container grid-12">
+    <Reveal as="figure" className="story-figure"><div className="story-photo" data-slot="story" data-alt="Your barista at work behind the bar, portrait"><img src={espressoPour} width="1920" height="2876" alt="Espresso pouring from a chrome machine into two glass cups" loading="lazy" /></div><figcaption>A little care in every pour.</figcaption></Reveal>
+    <div className="story-copy">
+      <h2>More Than Coffee.<br />It’s a Feeling.</h2>
+      <p>We believe the best moments are often the simplest. A freshly brewed cup, a familiar face, a quiet corner, or an unexpected conversation.</p>
+      <p>Brew & Bloom was created to bring these moments together. A place to pause, reconnect, and appreciate the little things.</p>
+      <a className="text-link" href="#philosophy">The things we believe</a>
+      <p className="story-signoff"><span className="signoff-mark" aria-hidden="true">b<span>&</span>b</span>Slow down, stay awhile.</p>
+    </div>
+  </div></section>
+}
+function Philosophy() {
+  const items = [['Thoughtfully Sourced', 'We carefully select our coffee beans to bring out the best in every cup.'], ['Crafted with Care', 'Every drink is prepared with attention, patience, and a love for the little details.'], ['A Space to Unwind', 'A welcoming space where you can pause, recharge, and enjoy the moment.']]
+  return <section className="philosophy on-field" id="philosophy"><div className="container grid-12">
+    <div className="philosophy-intro"><h2>Good Things Take Time.</h2><p className="lead">It’s the little things, done with care, that make an ordinary day feel special.</p></div>
+    <ol className="pillar-list">{items.map(([title, text]) => <li className="pillar" key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
+  </div></section>
+}
+function Space() {
+  return <section className="space-section" id="space"><div className="container">
+    <div className="head-split"><h2>A Space That Feels Like Yours.</h2><p className="lead">Come for a quick coffee, a slow afternoon of work, or a catch-up with friends.</p></div>
+    <Reveal as="figure" className="space-figure"><div className="space-photo" data-slot="space" data-alt="Your café interior: the room, its tables and window light, landscape"><img src={almondCroissant} width="1920" height="1446" alt="An almond croissant on a plate at a wooden café table" loading="lazy" /></div><figcaption>Find your favourite corner.</figcaption></Reveal>
+  </div></section>
+}
+function Testimonials() {
+  return <section className="testimonials"><div className="container grid-12">
+    <h2 className="words-head">Little Moments, Lovely Words.</h2>
+    {reviews.map(([quote, name], i) => <figure className={`review ${i === 0 ? 'review-lead' : ''}`} key={name}><blockquote><p>{quote}</p></blockquote><figcaption>{name}</figcaption></figure>)}
+  </div></section>
+}
+function Visit() {
+  return <section className="visit" id="visit"><div className="container grid-12">
+    <div className="visit-copy">
+      <h2>We’ll Save You a Seat.</h2>
+      <p className="lead">Come by for your favourite cup, stay for the atmosphere, and make yourself at home.</p>
+      <a className="btn" href="https://www.google.com/maps/search/?api=1&query=Kuala+Lumpur%2C+Malaysia" target="_blank" rel="noreferrer">Get Directions<NewTab /></a>
+    </div>
+    <dl className="visit-details">
+      <div className="visit-row"><dt>Find us</dt><dd><p>Kuala Lumpur, Malaysia</p><a href="https://www.google.com/maps/search/?api=1&query=Kuala+Lumpur%2C+Malaysia" target="_blank" rel="noreferrer">View on map<NewTab /></a></dd></div>
+      <div className="visit-row"><dt>Open daily</dt><dd><table className="hours"><tbody><tr><th scope="row">Monday to Friday</th><td className="num">8am to 8pm</td></tr><tr><th scope="row">Saturday and Sunday</th><td className="num">9am to 9pm</td></tr></tbody></table></dd></div>
+      <div className="visit-row"><dt>Say hello</dt><dd><p><a href="mailto:hello@brewandbloom.example">hello@brewandbloom.example</a></p><p><a href="https://instagram.com/brewandbloom" target="_blank" rel="noreferrer">@brewandbloom on Instagram<NewTab /></a></p></dd></div>
+    </dl>
+    <p className="visit-note">Drop in, take a breath. We’ll put the kettle on.</p>
+  </div></section>
+}
+function Footer() {
+  return <footer className="footer on-field"><div className="container">
+    <div className="footer-mast"><Brand light /><p>A little pause in every cup.</p></div>
+    <div className="footer-links">
+      <nav aria-label="Footer navigation">{nav.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
+      <div className="footer-connect"><a href="https://instagram.com/brewandbloom" target="_blank" rel="noreferrer">@brewandbloom<NewTab /></a><a href="mailto:hello@brewandbloom.example">hello@brewandbloom.example</a></div>
+      <a href="#home" className="back-top">Back to the top</a>
+    </div>
+    <div className="footer-bottom"><p>© 2026 Brew & Bloom. Made for slow moments, in Kuala Lumpur.</p>
+      <p data-credits>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Matcha_tea_latte_with_rosetta_latte_art.jpg">Irvan Ary Maulana</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Espresso_coffee_pouring_from_retro_espresso_machine.jpg">Shixart1985</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Almond_croissant_-_Workshop_Coffee_Lab_2025-06-27.jpg">Andy Li</a> (CC0), via Wikimedia Commons.</p></div>
+  </div></footer>
+}
 
-export default function App() { return <><Navbar /><main><Hero /><Story /><MenuSection /><Philosophy /><Space /><Testimonials /><Visit /></main><Footer /></> }
+export default function App() { return <><a className="skip" href="#main">Skip to content</a><Navbar /><main id="main"><Hero /><MenuSection /><Story /><Philosophy /><Space /><Testimonials /><Visit /></main><Footer /></> }
