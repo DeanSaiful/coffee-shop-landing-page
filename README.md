@@ -2,7 +2,14 @@
 
 A landing page for Brew & Bloom, a specialty coffee café in Kuala Lumpur.
 
-**Live site:** https://deansaiful.github.io/brew-and-bloom-landing-page/
+**Live site:** https://deansaiful.github.io/coffee-shop-landing-page/
+
+## What's on the page
+
+- **Home**: a full-width photo with the café's tagline
+- **Menu**: coffee, non-coffee drinks and fresh bakes, with prices
+- **Our Story** and **Our Space**: about the café and its room
+- **Visit Us**: opening hours and location
 
 ## Built with
 
@@ -12,12 +19,14 @@ A landing page for Brew & Bloom, a specialty coffee café in Kuala Lumpur.
 
 ## Run locally
 
+You need [Node.js](https://nodejs.org/) 22 or newer.
+
 ```bash
 npm install
 npm run dev
 ```
 
-Then open http://localhost:5173/brew-and-bloom-landing-page/.
+Then open http://localhost:5173/coffee-shop-landing-page/.
 
 On Windows PowerShell, if `npm` is blocked by the script execution policy, use `npm.cmd` in place of `npm`.
 
@@ -27,14 +36,20 @@ On Windows PowerShell, if `npm` is blocked by the script execution policy, use `
 npm run build
 ```
 
-The production files go to `dist/`.
+The production files go to `dist/`. To preview the build locally, run `npm run preview`.
 
 ## Deploy
 
-The site is hosted on GitHub Pages from the `gh-pages` branch. To publish the latest code:
+The site deploys automatically. Every push to `main` runs the [Deploy to GitHub Pages](.github/workflows/deploy.yml) workflow, which builds the site and publishes it to GitHub Pages. Progress shows in the repository's **Actions** tab, and the live site updates once the run finishes.
 
-```bash
-npm run deploy
-```
+To redeploy without a code change, open **Actions → Deploy to GitHub Pages → Run workflow**.
 
-This builds the site and pushes `dist/` to `gh-pages`. The live site updates within a minute or so.
+If you rename the repository, update `base` in [vite.config.js](vite.config.js) to match the new name, or the live page will load blank.
+
+## Photo credits
+
+Photos from Wikimedia Commons:
+
+- [Matcha latte](https://commons.wikimedia.org/wiki/File:Matcha_tea_latte_with_rosetta_latte_art.jpg) by Irvan Ary Maulana (CC BY-SA 4.0)
+- [Espresso pour](https://commons.wikimedia.org/wiki/File:Espresso_coffee_pouring_from_retro_espresso_machine.jpg) by Shixart1985 (CC BY 2.0)
+- [Almond croissant](https://commons.wikimedia.org/wiki/File:Almond_croissant_-_Workshop_Coffee_Lab_2025-06-27.jpg) by Andy Li (CC0)
