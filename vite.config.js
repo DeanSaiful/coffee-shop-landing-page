@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/brew-and-bloom-landing-page/',
+  base: '/coffee-shop-landing-page/',
 })
